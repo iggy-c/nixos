@@ -103,7 +103,7 @@ hl.env("GDK_SCALE", "2")
 hl.env("XCURSOR_SIZE", "32")
 
 -- fix default file associations dolphin
-hl.env("XDG_MENU_PREFIX", "plasma-")
+-- hl.env("XDG_MENU_PREFIX", "plasma-")
 
 -- see https://wiki.hypr.land/Configuring/Basics/Window-Rules/ for more
 hl.window_rule({ match = { class = ".*" }, suppress_event = "maximize" })
@@ -123,7 +123,7 @@ hl.window_rule({
 -- devices
 hl.device({
     name = "steelseries-steelseries-rival-3-wireless",
-    sensitivity = -0.5
+    sensitivity = -1
 })
 
 -- keybinds
@@ -131,7 +131,7 @@ hl.device({
 
 hl.bind("SUPER + RETURN", hl.dsp.exec_cmd("kitty"))
 hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("rofi -modes \"drun,ssh,window\" -show drun"))
-hl.bind("SUPER + E", hl.dsp.exec_cmd("dolphin"))
+hl.bind("SUPER + E", hl.dsp.exec_cmd("nautilus"))
 hl.bind("SUPER + PERIOD", hl.dsp.exec_cmd("rofi -modi emoji -show emoji"))
 hl.bind("SUPER + Q", hl.dsp.exec_cmd("kitten quick-access-terminal"))
 hl.bind("SUPER + B", hl.dsp.exec_cmd("~/scripts/earbuds_toggle.sh"))
@@ -260,12 +260,7 @@ end
 hl.bind("SUPER + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
--- multimedia (work when locked)
-hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
-hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
-
+-- multimedia
 hl.bind(
     "XF86AudioRaiseVolume",
     hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"),

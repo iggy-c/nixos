@@ -41,6 +41,7 @@
     cloudflared
     zathura
     kitty
+    nautilus
     kdePackages.dolphin
     kdePackages.ark
     qalculate-gtk

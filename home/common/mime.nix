@@ -97,7 +97,7 @@ in {
         "x-scheme-handler/https"
       ]
       # directories & archives
-      // assoc "org.kde.dolphin.desktop" [
+      // assoc "org.gnome.nautilus.desktop" [
         "inode/directory"
         "application/zip"
         "application/gzip"
