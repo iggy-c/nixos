@@ -67,6 +67,9 @@ in {
         "{74145f27-f039-47ce-a470-a662b129930a}" = "clearurls";
         "firefox-extension@steamdb.info" = "steam-database";
         "{446900e4-71c2-419f-a6a7-df9c091e268b}" = "bitwarden-password-manager";
+        "search@kagi.com" = "kagi-search-for-firefox";
+        "jid1-q4sG8pYhq8KGHs@jetpack" = "adblock-for-youtube";
+        "firenvim@lacamb.re" = "firenvim";
       };
 
       Preferences = mkLockedAttrs {
