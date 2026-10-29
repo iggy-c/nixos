@@ -6,6 +6,7 @@
         font=monospace 10
         background-color=#282828FF
         text-color=#EBDBB2FF
+        history=true
         max-history=10
         margin=0,0,0
         padding=1
@@ -15,6 +16,7 @@
         default-timeout=6000
         group-by=summary
         icons=1
+        width=320
 
         [grouped]
         format=<b>%s</b>\n%b

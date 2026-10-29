@@ -56,8 +56,12 @@ in {
     enable = true;
     settings = {
       splash = false;
-      preload = ["${config.home.homeDirectory}/Pictures/Wallpapers/current-wallpaper.png"];
-      wallpaper = [",${config.home.homeDirectory}/Pictures/Wallpapers/current-wallpaper.png"];
+      wallpaper = [
+        {
+          monitor = "";
+          path = "${config.home.homeDirectory}/Pictures/Wallpapers/current-wallpaper.png";
+        }
+      ];
     };
   };
 }

@@ -30,6 +30,7 @@
     "resume_offset=57430016"
     "amd_pstate=guided"
   ];
+  boot.binfmt.emulatedSystems = ["aarch64-linux"];
   services.logind.settings.Login.HandleLidSwitch = "suspend-then-hibernate";
 
   networking.hostName = "big-red-dot";
@@ -332,7 +333,6 @@
     clippy
     rustfmt
     rust-analyzer
-    bun
     gnumake
     mono
     nil
@@ -381,6 +381,7 @@
     drawio
     openrocket
     openscad
+    anki
 
     # video
     handbrake

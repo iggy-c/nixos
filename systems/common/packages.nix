@@ -60,5 +60,6 @@
     mpv
     bitwarden-cli
     cheese
+    carbon-now-cli
   ];
 }

@@ -15,16 +15,16 @@
     enable = true;
     settings.default = ["kitty.desktop"];
   };
-  
+
   services = {
     interception-tools = {
       enable = true;
-      plugins = [ pkgs.interception-tools-plugins.caps2esc ];
+      plugins = [pkgs.interception-tools-plugins.caps2esc];
       udevmonConfig = ''
-      - JOB: "intercept -g $DEVNODE | caps2esc | uinput -d $DEVNODE"
-        DEVICE:
-          EVENTS:
-            EV_KEY: [KEY_CAPSLOCK, KEY_ESC]
+        - JOB: "intercept -g $DEVNODE | caps2esc | uinput -d $DEVNODE"
+          DEVICE:
+            EVENTS:
+              EV_KEY: [KEY_CAPSLOCK, KEY_ESC]
       '';
     };
   };
