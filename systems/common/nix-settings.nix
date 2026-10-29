@@ -1,10 +1,15 @@
 {pkgs, ...}: {
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
-  nix.settings.keep-outputs = true;
-  nix.settings.keep-derivations = true;
+  nix = {
+    settings = {
+      experimental-features = [
+        "nix-command"
+        "flakes"
+      ];
+      keep-outputs = true;
+      keep-derivations = true;
+      auto-optimise-store = true;
+    };
+  };
 
   nixpkgs.config.allowUnfree = true;
 
@@ -183,4 +188,43 @@
       xcbutilrenderutil
     ];
   };
+
+  environment.systemPackages = with pkgs; [
+    (buildFHSEnv {
+      name = "fhs-py";
+      targetPkgs = pkgs:
+        with pkgs; [
+          uv
+          stdenv.cc.cc # libstdc++, needed by numpy and many wheels
+          zlib
+          zstd
+          openssl
+
+          # Qt6 / PyQt6 (matplotlib QtAgg backend)
+          libGL # libGL + libEGL
+          libdrm
+          fontconfig
+          freetype
+          glib # libglib, libgthread
+          dbus
+          krb5 # libgssapi_krb5
+          brotli # libbrotlidec (libQt6Network)
+          libxkbcommon # libxkbcommon + libxkbcommon-x11
+
+          # Wayland platform plugin
+          wayland
+
+          # X11/xcb platform plugin
+          libX11 # libX11 + libX11-xcb
+          libxcb # xcb-shm, -randr, -render, -shape, -sync, -xfixes, -xkb
+          libxcb-cursor
+          xcbutil
+          xcbutilwm # xcb-icccm
+          xcbutilimage
+          xcbutilkeysyms
+          xcbutilrenderutil
+        ];
+      runScript = "zsh";
+    })
+  ];
 }
