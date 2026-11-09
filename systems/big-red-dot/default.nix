@@ -35,7 +35,13 @@
 
   networking.hostName = "big-red-dot";
 
-  networking.networkmanager.enable = true;
+  # iwd authenticates wifi; networkd does DHCP/DNS for wifi and wired.
+  networking.useNetworkd = true;
+  networking.wireless.iwd.enable = true;
+  services.resolved.enable = true;
+  systemd.network.wait-online.anyInterface = true;
+
+  environment.etc."ssl/certs/uah-eduroam-ca.pem".source = ./uah-eduroam-ca.pem;
 
   swapDevices = [
     {
@@ -183,7 +189,6 @@
       description = "personal account";
       shell = pkgs.zsh;
       extraGroups = [
-        "networkmanager"
         "wheel"
         "docker"
         "libvirtd"
@@ -201,7 +206,6 @@
       description = "work account";
       shell = pkgs.zsh;
       extraGroups = [
-        "networkmanager"
         "wheel"
         "docker"
         "libvirtd"
@@ -317,7 +321,7 @@
     acpi
     killall
     wev
-    geteduroam
+    impala
     shellcheck
     fff
     stress-ng
