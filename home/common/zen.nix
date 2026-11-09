@@ -49,7 +49,7 @@ in {
       DisablePocket = true;
       DisableTelemetry = true;
       DontCheckDefaultBrowser = true;
-      NoDefaultBookmakrs = true;
+      NoDefaultBookmarks = true;
       OfferToSaveLogins = false;
       DisableSetDesktopBackground = true;
       EnableTrackingProtection = {
@@ -77,12 +77,29 @@ in {
         "browser.gesture.swipe.left" = "scrollLeft";
         "browser.gesture.swipe.right" = "scrollRight";
         "browser.tabs.inTitlebar" = 0;
-        "zen.welcome-screen.seen" = true;
-        "middlemouse.paste" = false;
+        # "network.lna.websocket.enabled" = true;
       };
     };
 
     profiles.default = {
+      settings = {
+        "middlemouse.paste" = false;
+        "zen.welcome-screen.seen" = true;
+        "zen.library.hidden-tabs" = "media";
+        "zen.library.media.enabled" = false;
+        "zen.library.last-tab" = "spaces";
+        "zen.mediacontrols.enabled" = false;
+
+        "zen.splitView.enable-tab-drop" = false;
+        "zen.splitView.enable-drag-over-split" = false;
+        "zen.splitView.enable-tab-click-split" = false;
+
+        "zen.view.compact.enable-at-startup" = true;
+        "zen.view.use-single-toolbar" = false;
+        "zen.view.compact.hide-tabbar" = true;
+        "zen.view.compact.hide-toolbar" = false;
+      };
+
       mods = [
         "1b88a6d1-d931-45e8-b6c3-bfdca2c7e9d6" # Remove Tab X
         "c01d3e22-1cee-45c1-a25e-53c0f180eea8" # Ghost Tabs
