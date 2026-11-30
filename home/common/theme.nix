@@ -55,8 +55,8 @@ in {
     portalPackage = null;
     package = null; # use the NixOS-level (flake) hyprland so plugin ABI matches
     configType = "lua";
-    extraConfig = builtins.readFile ./hyprland.lua;
-    plugins = [inputs.gloview.packages.${pkgs.system}.gloview];
+    extraConfig = builtins.readFile ./hyprland.lua + builtins.readFile ./gloview.lua;
+    plugins = [inputs.gloview.packages.${pkgs.stdenv.hostPlatform.system}.gloview];
   };
 
   services.hyprpaper = {
