@@ -32,17 +32,16 @@
     tio
     net-tools
     ripgrep
-    silver-searcher
     lsof
     bluetui
     vlc
     ffmpeg
-    copyparty
+    # copyparty
+    # ^ failed
     cloudflared
     zathura
     kitty
-    nautilus
-    kdePackages.dolphin
+    nemo-with-extensions
     kdePackages.ark
     qalculate-gtk
     waybar
@@ -50,7 +49,8 @@
     hyprpolkitagent
     yt-dlp
     qbittorrent
-    hyprshot
+    grim
+    slurp
     wl-clipboard
     lm_sensors
     cage
@@ -61,5 +61,7 @@
     bitwarden-cli
     cheese
     carbon-now-cli
+    gnome-disk-utility
+    pinta
   ];
 }

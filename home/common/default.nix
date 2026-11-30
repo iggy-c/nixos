@@ -15,7 +15,7 @@
     TERMINAL = lib.mkDefault "kitty";
   };
 
-  home.sessionPath = [ "$HOME/.local/bin" ];
+  home.sessionPath = ["$HOME/.local/bin"];
 
   # Allows nix-shell -p <unfree-pkg> without NIXPKGS_ALLOW_UNFREE=1
   # Using home.file because useGlobalPkgs = true disables the nixpkgs HM module

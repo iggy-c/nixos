@@ -18,6 +18,9 @@ in {
     settings.StartupNotify = "false";
   };
 
+  # nemo's "Open in Terminal" defaults to gnome-terminal
+  dconf.settings."org/cinnamon/desktop/applications/terminal".exec = "kitty";
+
   xdg.mimeApps = {
     enable = true;
     defaultApplications =
@@ -96,9 +99,10 @@ in {
         "x-scheme-handler/http"
         "x-scheme-handler/https"
       ]
-      # directories & archives
-      // assoc "org.gnome.nautilus.desktop" [
-        "inode/directory"
+      # directories
+      // assoc "nemo.desktop" ["inode/directory"]
+      # archives (nemo's right-click "Extract Here" handles extraction)
+      // assoc "org.kde.ark.desktop" [
         "application/zip"
         "application/gzip"
         "application/zstd"

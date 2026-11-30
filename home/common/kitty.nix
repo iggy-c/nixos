@@ -24,5 +24,8 @@ in {
     keybindings = {
       "super+shift+enter" = "new_os_window_with_cwd";
     };
+    settings = {
+      allow_remote_control = true;
+    };
   };
 }

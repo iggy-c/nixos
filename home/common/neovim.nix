@@ -124,13 +124,13 @@
                     selector = "",  -- disable firenvim by default
                     priority = 0
                 },
-                -- ["cpulator"] = {
-                --     cmdline = "neovim",
-                --     content = "text",
-                --     priority = 1,
-                --     selector = "textarea",
-                --     takeover = "never"
-                -- }
+                ["cpulator"] = {
+                    cmdline = "neovim",
+                    content = "text",
+                    priority = 1,
+                    selector = "textarea",
+                    takeover = "never"
+                }
             }
         }
         if vim.g.started_by_firenvim == true then

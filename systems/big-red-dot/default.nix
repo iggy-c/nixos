@@ -4,6 +4,7 @@
   pkgs,
   pkgsRocmCuda,
   pkgsUnstable,
+  pkgsMain,
   ...
 }: {
   imports = [
@@ -127,7 +128,7 @@
 
   xdg.portal = {
     enable = true;
-    extraPortals = [pkgs.xdg-desktop-portal-hyprland pkgs.xdg-desktop-portal-gtk];
+    extraPortals = [pkgs.xdg-desktop-portal-gtk]; # hyprland portal comes from programs.hyprland.portalPackage
     config = {
       hyprland = {
         default = [
@@ -345,7 +346,7 @@
     # desktop environment
     hyprpaper
     quickshell
-    hyprpicker
+    pkgsMain.hyprpicker # 0.4.8+ respects monitor transforms when freezing (-r)
     libnotify
     kdePackages.kio-admin
     kdePackages.systemsettings
