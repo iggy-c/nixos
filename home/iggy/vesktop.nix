@@ -1,6 +1,43 @@
-{pkgs, ...}: {
+{pkgs, ...}: let
+  # remove once nixpkgs vencord >= 1.15.15
+  vencord = pkgs.vencord.overrideAttrs (
+    old: let
+      version = "1.15.16";
+      src = pkgs.fetchFromGitHub {
+        owner = "Vendicated";
+        repo = "Vencord";
+        tag = "v${version}";
+        hash = "sha256-aUJubLJpyLAZWiOezqFxPY6oVPgWVPQpajFqrJvrO9U=";
+      };
+    in {
+      inherit version src;
+      # 1.15.13's dependency fixups don't apply to this tree
+      patches = [];
+      postPatch = "";
+      pnpmDeps = pkgs.fetchPnpmDeps {
+        inherit (old) pname;
+        inherit src;
+        pnpm = pkgs.pnpm_12;
+        fetcherVersion = 5;
+        hash = "sha256-A+Lzd7LSCkC7Ia7uvxcXG1NsfjlXWIi8FqQ+DeCZafU=";
+      };
+      nativeBuildInputs = [
+        pkgs.git
+        pkgs.nodejs
+        pkgs.pnpmConfigHook
+        pkgs.pnpm_12
+      ];
+      env =
+        old.env
+        // {
+          VENCORD_HASH = version;
+        };
+    }
+  );
+in {
   programs.vesktop = {
     enable = true;
+    package = pkgs.vesktop.override {inherit vencord;};
     settings = {
       arRPC = true;
       checkUpdates = false;
@@ -9,6 +46,8 @@
       minimizeToTray = false;
       enableSplashScreen = false;
     };
+    # without this vesktop downloads its own vencord and ignores the override
+    vencord.useSystem = true;
     vencord.settings = {
       autoUpdate = true;
       autoUpdateNotification = true;
