@@ -1,8 +1,17 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  inputs,
+  ...
+}: let
+  hypr = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system};
+in {
   programs = {
     hyprland = {
       enable = true;
       xwayland.enable = true;
+      # must match the hyprland gloview is built against (plugin ABI)
+      package = hypr.hyprland;
+      portalPackage = hypr.xdg-desktop-portal-hyprland;
     };
 
     obs-studio = {

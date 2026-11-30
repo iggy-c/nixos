@@ -19,6 +19,13 @@
       url = "github:wimpysworld/sidra";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # pinned to a tag so hyprland.cachix.org has it prebuilt; do NOT add nixpkgs.follows here
+    # or the hashes change and it builds from source again
+    hyprland.url = "github:hyprwm/Hyprland?ref=v0.57.2";
+    gloview = {
+      url = "github:fedsfarm/gloview";
+      inputs.hyprland.follows = "hyprland";
+    };
   };
 
   outputs = {

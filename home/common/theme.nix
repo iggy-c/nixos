@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   pkgs,
   lib,
   ...
@@ -38,18 +39,24 @@ in {
     };
 
     gtk4.extraConfig = {
-      Settings = ''
-        gtk-cursor-theme-name=${cursor-name}
-        gtk-icon-theme-name=${icon-name}
-      '';
+      "gtk-cursor-theme-name" = cursor-name;
+      "gtk-icon-theme-name" = icon-name;
     };
   };
+
+  # read by xdg-desktop-portal-gtk -> org.freedesktop.appearance color-scheme (Firefox, GTK apps)
+  dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-light";
 
   wayland.windowManager.hyprland = {
     enable = true;
     systemd.variables = ["--all"]; # fixes theme in dbus activated apps?
+    # let the system-level xdg.portal config (hyprland + gtk) handle portals;
+    # otherwise HM sets NIX_XDG_DESKTOP_PORTAL_DIR to a dir with only hyprland.portal
+    portalPackage = null;
+    package = null; # use the NixOS-level (flake) hyprland so plugin ABI matches
     configType = "lua";
     extraConfig = builtins.readFile ./hyprland.lua;
+    plugins = [inputs.gloview.packages.${pkgs.system}.gloview];
   };
 
   services.hyprpaper = {

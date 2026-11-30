@@ -5,14 +5,24 @@
 
 hl.config({
     general = {
-        gaps_in = 0,
-        gaps_out = 0,
-        border_size = 1,
+        gaps_in = 5,
+        gaps_out = 10,
+        -- gaps_in = 0,
+        -- gaps_out = 0,
+        border_size = 2,
+        col = {
+            inactive_border = "rgba(00000000)",
+        },
     },
 
     decoration = {
         rounding = 0,
-        rounding_power = 0,
+        active_opacity = 0.95,
+        inactive_opacity = 0.95,
+        fullscreen_opacity = 1,
+        shadow = {
+            enabled = false,
+        },
     },
 
     misc = {
@@ -131,7 +141,7 @@ hl.device({
 
 hl.bind("SUPER + RETURN", hl.dsp.exec_cmd("kitty"))
 hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("rofi -modes \"drun,ssh,window\" -show drun"))
-hl.bind("SUPER + E", hl.dsp.exec_cmd("nautilus"))
+hl.bind("SUPER + E", hl.dsp.exec_cmd("nemo"))
 hl.bind("SUPER + PERIOD", hl.dsp.exec_cmd("rofi -modi emoji -show emoji"))
 hl.bind("SUPER + Q", hl.dsp.exec_cmd("kitten quick-access-terminal"))
 hl.bind("SUPER + B", hl.dsp.exec_cmd("~/scripts/earbuds_toggle.sh"))
@@ -198,40 +208,83 @@ hl.gesture({
     fingers = 4,
     direction = "up",
     action = function()
-        hl.dsp.exec_cmd("qs ipc -c overview call overview toggle")
+        hl.plugin.gloview.open()
+    end,
+})
+hl.gesture({
+    fingers = 4,
+    direction = "down",
+    action = function()
+        hl.plugin.gloview.close()
     end,
 })
 
 -- screenshot
+local opacity_keys = { "active_opacity", "inactive_opacity", "fullscreen_opacity" }
+local saved_opacity = nil
+
+local function opacity_off()
+    saved_opacity = {}
+    local full = {}
+    for _, k in ipairs(opacity_keys) do
+        saved_opacity[k] = hl.get_config("decoration." .. k)
+        full[k] = 1.0
+    end
+    hl.config({ decoration = full })
+end
+
+local function opacity_restore()
+    if saved_opacity then
+        hl.config({ decoration = saved_opacity })
+        saved_opacity = nil
+    end
+end
+
 hl.bind("SUPER + P", function()
-    cmd_base = "hyprshot -m "
     cmd_arg = ""
     cmd_region = ""
+    opacity_off()
     hl.dispatch(hl.dsp.submap("screenshot"))
+    -- wait for the opacity fade animation to finish, then freeze the screen
+    hl.timer(function()
+        hl.exec_cmd("hyprpicker -r -z")
+    end, { timeout = 150, type = "oneshot" })
 end)
 hl.define_submap("screenshot", function()
 
     local function try_exec()
         if cmd_arg ~= "" and cmd_region ~= "" then
-            hl.exec_cmd(cmd_base .. cmd_region .. " " .. cmd_arg)
+            -- unfreeze only after grim has captured
+            hl.exec_cmd("grim " .. cmd_region .. " " .. cmd_arg .. "; pkill -x hyprpicker")
+            -- the frozen hyprpicker overlay covers the windows, so restoring now is safe
+            opacity_restore()
             hl.dispatch(hl.dsp.submap("reset"))
         end
     end
 
-    hl.bind("C", function() cmd_arg = "--clipboard-only"; try_exec() end)
-    hl.bind("S", function() cmd_arg = "-o ~/Pictures/Screenshots -f \"screenshot_$(date +%Y-%m-%d_%H-%M-%S).png\""; try_exec() end)
+    hl.bind("C", function() cmd_arg = "- | wl-copy"; try_exec() end)
+    hl.bind("S", function() cmd_arg = [[~/Pictures/Screenshots/screenshot_$(date +%Y-%m-%d_%H-%M-%S).png]]; try_exec() end)
 
-    hl.bind("M", function() cmd_region = "output"; try_exec() end)
-    hl.bind("W", function() cmd_region = "window"; try_exec() end)
-    hl.bind("R", function() cmd_region = "region"; try_exec() end)
+    -- click a monitor
+    hl.bind("M", function() cmd_region = [[-g "$(slurp -o -r)"]]; try_exec() end)
+    -- click a window on any visible workspace
+    hl.bind("W", function()
+        cmd_region = [[-g "$(hyprctl clients -j | jq -r --argjson ws "$(hyprctl monitors -j | jq '[.[].activeWorkspace.id]')" '.[] | select(.workspace.id as $w | $ws | index($w)) | "\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])"' | slurp -r)"]]
+        try_exec()
+    end)
+    hl.bind("R", function() cmd_region = [[-g "$(slurp -d)"]]; try_exec() end)
 
     -- ocr da screenshot
     hl.bind("T", function()
-        cmd_arg = "-so /tmp -f $(id -u)_latest_img.png; tesseract /tmp/$(id -u)_latest_img.png /tmp/$(id -u)_latest_text; wl-copy < /tmp/$(id -u)_latest_text.txt"
+        cmd_arg = "/tmp/$(id -u)_latest_img.png; tesseract /tmp/$(id -u)_latest_img.png /tmp/$(id -u)_latest_text; wl-copy < /tmp/$(id -u)_latest_text.txt"
         try_exec()
     end)
 
-    hl.bind("ESCAPE", hl.dsp.submap("reset"))
+    hl.bind("ESCAPE", function()
+        hl.exec_cmd("pkill -x hyprpicker")
+        opacity_restore()
+        hl.dispatch(hl.dsp.submap("reset"))
+    end)
 end)
 
 -- workspaces on JKL;'
@@ -288,7 +341,6 @@ hl.monitor({ output = "desc:Dell Inc. DELL P2722H 9RL6293", mode = "1920x1080", 
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("qs -c ~/iggys-reasonable-shell/bar/")
-    hl.exec_cmd("qs -c ~/.config/quickshell/overview/")
     hl.exec_cmd("mako")
     hl.exec_cmd("sleep 0.25; hyprctl hyprpaper wallpaper ',~/Pictures/Wallpapers/current-wallpaper.png'")
 end)
